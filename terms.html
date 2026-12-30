@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service - Ashlight Expedition</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #2a2f3a;
+      --text: #e8ecf1;
+      --muted: #a6b0bf;
+      --accent: #e0a458;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "PingFang TC", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 0.92rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #141414;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0 0 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    p, li {
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+    ul {
+      padding-inline-start: 22px;
+      margin: 0 0 14px;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .notice-box {
+      background: rgba(224, 164, 88, 0.08);
+      border: 1px solid rgba(224, 164, 88, 0.35);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    .hidden {
+      display: none;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <div class="brand" dir="ltr">Ashlight Expedition &middot; com.ashlight.expedition</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en', true)">English</button>
+        <button id="btn-zh-Hans" class="lang-btn" type="button" onclick="setLang('zh-Hans', true)">简体中文</button>
+        <button id="btn-zh-Hant" class="lang-btn" type="button" onclick="setLang('zh-Hant', true)">繁體中文</button>
+        <button id="btn-ja" class="lang-btn" type="button" onclick="setLang('ja', true)">日本語</button>
+        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko', true)">한국어</button>
+        <button id="btn-es" class="lang-btn" type="button" onclick="setLang('es', true)">Español</button>
+        <button id="btn-ar" class="lang-btn" type="button" onclick="setLang('ar', true)">العربية</button>
+      </div>
+    </div>
+
+    <!-- 1. English (Default visible for Google Play reviewers & crawlers) -->
+    <section id="content-en" lang="en" dir="ltr">
+      <h1>Terms of Service</h1>
+      <p class="meta">
+        <strong>Application:</strong> Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
+        <strong>Developer:</strong> Aibo<br />
+        <strong>Effective Date:</strong> December 30, 2026
+      </p>
+
+      <div class="notice-box">
+        By downloading, installing, or playing <strong>Ashlight Expedition</strong>, you agree to these Terms of Service. If you do not agree, please do not install or use the application.
+      </div>
+
+      <h2>1. License Grant &amp; Restrictions</h2>
+      <p>
+        Subject to your compliance with these Terms, Aibo ("we", "us", or "our") grants you a limited, non-exclusive, non-transferable, revocable license to download and play Ashlight Expedition on compatible devices for your personal, non-commercial entertainment.
+      </p>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Copy, modify, decompile, reverse engineer, or extract source assets from the game, except as expressly permitted by applicable law;</li>
+        <li>Redistribute, resell, rent, or make unauthorized copies of the game available to others;</li>
+        <li>Bypass platform security or anti-tampering protections.</li>
+      </ul>
+
+      <h2>2. Purchases, Refunds &amp; Platform Terms</h2>
+      <p>
+        All app purchases, billing, taxes, and refund requests are processed through Google Play and are governed by the
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play Terms of Service</a>
+        and Google Play's refund policies.
+      </p>
+      <p>
+        Nothing in these Terms limits or excludes any mandatory statutory consumer rights you may have under the laws of your country or region (including consumer protection laws in the EEA and the United Kingdom).
+      </p>
+
+      <h2>3. Local Save Data</h2>
+      <p>
+        Ashlight Expedition is an offline single-player game. Game saves and settings are stored locally on your device. Uninstalling the app, clearing app storage, or switching devices may permanently erase your local progress unless backed up through your device's operating system.
+      </p>
+
+      <h2>4. Intellectual Property</h2>
+      <p>
+        All rights, title, and interest in and to Ashlight Expedition—including its software code, artwork, illustrations, audio, text, and game design—are owned by Aibo or its respective licensors and are protected by applicable copyright and intellectual property laws.
+      </p>
+
+      <h2>5. Privacy</h2>
+      <p>
+        Your use of Ashlight Expedition is also governed by our
+        <a href="./index.html">Privacy Policy</a>, which explains that we do not collect or share personal information on external servers.
+      </p>
+
+      <h2>6. Disclaimer &amp; Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, Ashlight Expedition is provided "as is" and "as available" without warranties of any kind. We are not liable for any indirect, incidental, or consequential damages arising from your use of or inability to use the game, except where liability cannot be excluded under applicable law.
+      </p>
+
+      <h2>7. Updates &amp; Changes to These Terms</h2>
+      <p>
+        We may update the game or revise these Terms of Service from time to time. Updated Terms will be posted on this page with a revised effective date. Continued use of the game after changes take effect constitutes acceptance of the updated Terms.
+      </p>
+
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have any questions, support requests, or inquiries regarding these Terms of Service, please contact:
+      </p>
+      <p>
+        <strong>Developer:</strong> Aibo<br />
+        <strong>Email:</strong> <a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 2. Simplified Chinese (zh-Hans) -->
+    <section id="content-zh-Hans" lang="zh-Hans" dir="ltr" class="hidden">
+      <h1>服务条款</h1>
+      <p class="meta">
+        <strong>应用名称：</strong>灰灯远征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
+        <strong>开发者：</strong>Aibo<br />
+        <strong>生效日期：</strong>2026 年 12 月 30 日
+      </p>
+
+      <div class="notice-box">
+        下载、安装或游玩《灰灯远征》（Ashlight Expedition）即表示您同意本服务条款。如果您不同意本条款，请勿安装或使用本应用。
+      </div>
+
+      <h2>1. 许可授权与使用限制</h2>
+      <p>
+        在您遵守本条款的前提下，开发者 Aibo（以下简称“我们”）授予您一项有限的、非独占的、不可转让的、可撤销的许可，允许您在兼容设备上下载并游玩本游戏，且仅限于个人非商业娱乐用途。
+      </p>
+      <p>您同意不会从事以下行为：</p>
+      <ul>
+        <li>复制、修改、反编译、反向工程或提取游戏资源与代码（适用法律明确允许的情形除外）；</li>
+        <li>未经授权向他人二次分发、转售、出租或传播本游戏的盗版副本；</li>
+        <li>规避平台安全机制或防篡改保护措施。</li>
+      </ul>
+
+      <h2>2. 购买、退款与平台条款</h2>
+      <p>
+        所有应用购买、账单结算、税费及退款申请均通过 Google Play 处理，并受
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play 服务条款</a>
+        及 Google Play 退款政策约束。
+      </p>
+      <p>
+        本条款中的任何内容均不会限制或排除您依据所在国家或地区适用法律（包括欧洲经济区及英国消费者保护法）享有的强制性法定消费者权利。
+      </p>
+
+      <h2>3. 本地存档数据</h2>
+      <p>
+        《灰灯远征》是一款离线单机游戏，游戏进度与设置保存在您的设备本地。卸载应用、清除应用存储或更换设备可能会导致本地存档永久丢失，除非您通过系统自带备份功能进行了备份。
+      </p>
+
+      <h2>4. 知识产权</h2>
+      <p>
+        《灰灯远征》中的全部内容（包括但不限于程序代码、美术插画、音频音效、文本及玩法设计）的著作权与相关知识产权均归开发者 Aibo 或相应合法权利人所有，受适用知识产权法律保护。
+      </p>
+
+      <h2>5. 隐私保护</h2>
+      <p>
+        您对本游戏的使用同时受我们的
+        <a href="./index.html?lang=zh-Hans">隐私政策</a>
+        约束。我们不会在外部服务器上收集或共享您的个人信息。
+      </p>
+
+      <h2>6. 免责声明与责任限制</h2>
+      <p>
+        在适用法律允许的最大范围内，本游戏按“现状”和“可用状态”提供，不附带任何明示或默示保证。除适用法律不得排除的法定责任外，我们对因使用或无法使用本游戏而产生的间接、附带或后果性损失不承担责任。
+      </p>
+
+      <h2>7. 条款更新</h2>
+      <p>
+        我们可能会根据游戏版本演进不定期更新本游戏或修订本服务条款。修订后的条款将在本页面公布并更新生效日期；在更新生效后继续使用本游戏，即视为您接受更新后的条款。
+      </p>
+
+      <h2>8. 联系我们</h2>
+      <p>
+        如果您对本服务条款或本游戏有任何疑问、支持需求或反馈，请联系开发者：
+      </p>
+      <p>
+        <strong>开发者：</strong>Aibo<br />
+        <strong>联系邮箱：</strong><a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 3. Traditional Chinese (zh-Hant) -->
+    <section id="content-zh-Hant" lang="zh-Hant" dir="ltr" class="hidden">
+      <h1>服務條款</h1>
+      <p class="meta">
+        <strong>應用程式名稱：</strong>灰燈遠征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
+        <strong>開發者：</strong>Aibo<br />
+        <strong>生效日期：</strong>2026 年 12 月 30 日
+      </p>
+
+      <div class="notice-box">
+        下載、安裝或遊玩《灰燈遠征》（Ashlight Expedition）即表示您同意本服務條款。若您不同意本條款，請勿安裝或使用本應用程式。
+      </div>
+
+      <h2>1. 授權範圍與使用限制</h2>
+      <p>
+        在您遵守本條款的前提下，開發者 Aibo（以下簡稱「我們」）授予您一項有限、非專屬、不可轉讓且可撤銷之授權，僅供您於相容裝置上作個人非商業娛樂用途使用本遊戲。
+      </p>
+      <p>您同意不得從事以下行為：</p>
+      <ul>
+        <li>複製、修改、反組譯、還原工程或擷取遊戲程式碼與資源（適用法律明文允許者除外）；</li>
+        <li>未經授權重新散佈、轉售、出租或提供本遊戲之未授權副本；</li>
+        <li>規避平台安全或防篡改保護機制。</li>
+      </ul>
+
+      <h2>2. 購買、退款與平台條款</h2>
+      <p>
+        所有應用程式購買、帳務、稅金及退款請求均透過 Google Play 處理，並受
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play 服務條款</a>
+        與 Google Play 退款政策規範。
+      </p>
+      <p>
+        本條款之任何約定皆不限制或排除您依所在地法律（包含歐洲經濟區及英國消費者保護法規）享有之強制性法定消費者權利。
+      </p>
+
+      <h2>3. 本機存檔資料</h2>
+      <p>
+        《灰燈遠征》為離線單機遊戲，遊戲進度與設定僅儲存在您的裝置本機。解除安裝、清除應用程式儲存空間或更換裝置可能會永久遺失本機存檔，除非已透過裝置作業系統進行備份。
+      </p>
+
+      <h2>4. 智慧財產權</h2>
+      <p>
+        本遊戲包含的所有程式碼、美術插畫、音效音樂、文字與遊戲設計之著作權及其他智慧財產權，均歸開發者 Aibo 或其合法授權人所有，受相關法律保護。
+      </p>
+
+      <h2>5. 隱私權</h2>
+      <p>
+        您使用本遊戲亦受我們的
+        <a href="./index.html?lang=zh-Hant">隱私權政策</a>
+        規範。我們不會於任何外部伺服器收集或分享您的個人資訊。
+      </p>
+
+      <h2>6. 免責聲明與責任限制</h2>
+      <p>
+        在適用法律允許之最大範圍內，本遊戲依「現狀」及「現有狀態」提供，不附帶任何明示或默示擔保。除適用法律不得排除之責任外，我們對因使用或無法使用本遊戲所生之間接、附帶或衍生損害不負賠償責任。
+      </p>
+
+      <h2>7. 條款變更</h2>
+      <p>
+        我們可能會不定期更新遊戲內容或修訂本服務條款。更新後之條款將公布於本頁面並更新生效日期；您於變更生效後繼續使用本遊戲，即視為同意修訂後之條款。
+      </p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>
+        若您對本服務條款或本遊戲有任何疑問或客服需求，請聯絡開發者：
+      </p>
+      <p>
+        <strong>開發者：</strong>Aibo<br />
+        <strong>電子郵件：</strong><a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 4. Japanese (ja) -->
+    <section id="content-ja" lang="ja" dir="ltr" class="hidden">
+      <h1>利用規約</h1>
+      <p class="meta">
+        <strong>アプリ名：</strong>灰灯の遠征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
+        <strong>開発者：</strong>Aibo<br />
+        <strong>発効日：</strong>2026年12月30日
+      </p>
+
+      <div class="notice-box">
+        『灰灯の遠征』（Ashlight Expedition）をダウンロード、インストール、またはプレイすることにより、本利用規約に同意したものとみなされます。同意いただけない場合は、本アプリをインストールまたは使用しないでください。
+      </div>
+
+      <h2>1. 利用許諾および禁止事項</h2>
+      <p>
+        開発者 Aibo（以下「当方」）は、本規約の遵守を条件として、個人的かつ非営利的な娯楽目的で対応端末上にて本ゲームをダウンロードおよびプレイするための、限定的・非独占的・譲渡不可かつ取消可能なライセンスをお客様に付与します。
+      </p>
+      <p>お客様は以下の行為を行わないものとします。</p>
+      <ul>
+        <li>適用法令で明示的に認められる場合を除き、本ゲームの複製、改変、逆コンパイル、リバースエンジニアリング、またはアセットの抽出を行うこと</li>
+        <li>本ゲームの無断再配布、転売、貸与、または不正コピーの共有を行うこと</li>
+        <li>プラットフォームのセキュリティや改ざん防止機能を回避すること</li>
+      </ul>
+
+      <h2>2. 購入・返金およびプラットフォーム規約</h2>
+      <p>
+        アプリの購入、決済、税金、および返金申請はすべて Google Play を通じて処理され、
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play 利用規約</a>
+        および Google Play の返金ポリシーが適用されます。
+      </p>
+      <p>
+        本規約のいかなる規定も、お客様の居住国・地域の法令（EEAおよび英国の消費者保護法を含む）に基づく強行法規上の消費者権利を制限または排除するものではありません。
+      </p>
+
+      <h2>3. ローカルセーブデータ</h2>
+      <p>
+        本ゲームはオフラインのシングルプレイヤーゲームであり、セーブデータや設定はお客様の端末内にのみ保存されます。アプリのアンインストール、ストレージの消去、または機種変更によりローカルデータが完全に失われる場合があります（OS標準バックアップがある場合を除く）。
+      </p>
+
+      <h2>4. 知的財産権</h2>
+      <p>
+        本ゲームに含まれるプログラムコード、アートワーク、イラスト、音声、テキスト、ゲームデザインに関するすべての著作権および知的財産権は、Aibo または正当な権利者に帰属します。
+      </p>
+
+      <h2>5. プライバシー</h2>
+      <p>
+        本ゲームのご利用には当方の
+        <a href="./index.html?lang=ja">プライバシーポリシー</a>
+        も適用されます。当方は外部サーバー上で個人情報を収集または共有しません。
+      </p>
+
+      <h2>6. 免責事項および責任の制限</h2>
+      <p>
+        適用法令で認められる最大限の範囲において、本ゲームは「現状有姿」かつ「提供可能な範囲」で提供されます。法令上免責が認められない場合を除き、本ゲームの利用または利用不能から生じる間接損害・付随的損害・結果的損害について当方は責任を負いません。
+      </p>
+
+      <h2>7. 利用規約の変更</h2>
+      <p>
+        当方は必要に応じて本ゲームのアップデートまたは本規約の改定を行う場合があります。改定後の規約は本ページに掲載し、発効日を更新します。改定後に本ゲームを継続利用された場合、改定後の規約に同意されたものとみなします。
+      </p>
+
+      <h2>8. お問い合わせ</h2>
+      <p>
+        本利用規約や本ゲームに関するご質問・サポートのご依頼は、以下までご連絡ください。
+      </p>
+      <p>
+        <strong>開発者：</strong>Aibo<br />
+        <strong>メールアドレス：</strong><a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 5. Korean (ko) -->
+    <section id="content-ko" lang="ko" dir="ltr" class="hidden">
+      <h1>서비스 이용약관</h1>
+      <p class="meta">
+        <strong>앱 이름:</strong> 잿빛 등불 원정대 / Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
+        <strong>개발자:</strong> Aibo<br />
+        <strong>시행일:</strong> 2026년 12월 30일
+      </p>
+
+      <div class="notice-box">
+        <strong>잿빛 등불 원정대(Ashlight Expedition)</strong>를 다운로드, 설치 또는 플레이함으로써 귀하는 본 서비스 이용약관에 동의하게 됩니다. 동의하지 않는 경우 앱을 설치하거나 사용하지 마십시오.
+      </div>
+
+      <h2>1. 라이선스 부여 및 제한 사항</h2>
+      <p>
+        본 약관의 준수를 조건으로, 개발자 Aibo(이하 "당사")는 귀하에게 개인적이고 비상업적인 오락 목적으로 호환되는 기기에서 본 게임을 다운로드하고 플레이할 수 있는 제한적, 비독점적, 양도 불가능하며 철회 가능한 라이선스를 부여합니다.
+      </p>
+      <p>귀하는 다음 행위를 하지 않을 것에 동의합니다:</p>
+      <ul>
+        <li>관련 법률에서 명시적으로 허용하는 경우를 제외하고 게임을 복사, 수정, 디컴파일, 리버스 엔지니어링하거나 에셋을 추출하는 행위</li>
+        <li>게임을 무단으로 재배포, 재판매, 대여하거나 불법 복제본을 공유하는 행위</li>
+        <li>플랫폼 보안 또는 위변조 방지 보호 조치를 우회하는 행위</li>
+      </ul>
+
+      <h2>2. 구매, 환불 및 플랫폼 약관</h2>
+      <p>
+        모든 앱 구매, 결제, 세금 및 환불 요청은 Google Play를 통해 처리되며
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play 서비스 약관</a>
+        및 Google Play 환불 정책의 적용을 받습니다.
+      </p>
+      <p>
+        본 약관의 어떠한 조항도 귀하의 거주 국가 또는 지역의 강행 법규(EEA 및 영국의 소비자 보호법 포함)에 따른 법적 소비자 권리를 제한하거나 배제하지 않습니다.
+      </p>
+
+      <h2>3. 로컬 저장 데이터</h2>
+      <p>
+        본 게임은 오프라인 싱글 플레이어 게임이며, 게임 저장 데이터와 설정은 사용자의 기기 내부에만 저장됩니다. 운영체제 백업이 없는 상태에서 앱을 제거하거나 저장 데이터를 삭제하거나 기기를 변경하면 로컬 진행 상황이 영구적으로 삭제될 수 있습니다.
+      </p>
+
+      <h2>4. 지식재산권</h2>
+      <p>
+        소프트웨어 코드, 아트워크, 일러스트, 오디오, 텍스트 및 게임 디자인을 포함한 본 게임에 대한 모든 권리와 지식재산권은 Aibo 또는 해당 권리자에게 귀속되며 관련 법률에 의해 보호됩니다.
+      </p>
+
+      <h2>5. 개인정보 보호</h2>
+      <p>
+        본 게임의 이용에는 당사의
+        <a href="./index.html?lang=ko">개인정보처리방침</a>도
+        함께 적용됩니다. 당사는 외부 서버에 개인정보를 수집하거나 공유하지 않습니다.
+      </p>
+
+      <h2>6. 면책 조항 및 책임 제한</h2>
+      <p>
+        관련 법률이 허용하는 최대 범위 내에서 본 게임은 어떠한 보증 없이 "있는 그대로" 제공됩니다. 관련 법률상 배제할 수 없는 책임을 제외하고, 당사는 게임의 사용 또는 사용 불가로 인해 발생하는 간접적, 부수적 또는 결과적 손해에 대해 책임을 지지 않습니다.
+      </p>
+
+      <h2>7. 약관의 변경</h2>
+      <p>
+        당사는 필요에 따라 게임을 업데이트하거나 본 이용약관을 개정할 수 있습니다. 개정된 약관은 시행일 업데이트와 함께 본 페이지에 게시되며, 변경 후 계속 게임을 이용하면 개정된 약관에 동의한 것으로 간주됩니다.
+      </p>
+
+      <h2>8. 문의하기</h2>
+      <p>
+        본 이용약관 또는 게임과 관련하여 문의 사항이나 지원 요청이 있으시면 아래로 연락해 주십시오:
+      </p>
+      <p>
+        <strong>개발자:</strong> Aibo<br />
+        <strong>이메일:</strong> <a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 6. Spanish (es) -->
+    <section id="content-es" lang="es" dir="ltr" class="hidden">
+      <h1>Términos de Servicio</h1>
+      <p class="meta">
+        <strong>Aplicación:</strong> Expedición Luz de Ceniza / Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
+        <strong>Desarrollador:</strong> Aibo<br />
+        <strong>Fecha de entrada en vigor:</strong> 30 de diciembre de 2026
+      </p>
+
+      <div class="notice-box">
+        Al descargar, instalar o jugar a <strong>Expedición Luz de Ceniza (Ashlight Expedition)</strong>, aceptas estos Términos de Servicio. Si no estás de acuerdo, no instales ni utilices la aplicación.
+      </div>
+
+      <h2>1. Licencia y restricciones</h2>
+      <p>
+        Sujeto a tu cumplimiento de estos Términos, Aibo ("nosotros") te concede una licencia limitada, no exclusiva, intransferible y revocable para descargar y jugar a Expedición Luz de Ceniza en dispositivos compatibles únicamente para tu entretenimiento personal y no comercial.
+      </p>
+      <p>Te comprometes a no:</p>
+      <ul>
+        <li>Copiar, modificar, descompilar, realizar ingeniería inversa ni extraer recursos del juego, salvo en la medida expresamente permitida por la ley aplicable;</li>
+        <li>Redistribuir, revender, alquilar o poner a disposición de terceros copias no autorizadas del juego;</li>
+        <li>Eludir las medidas de seguridad o protección contra manipulación de la plataforma.</li>
+      </ul>
+
+      <h2>2. Compras, reembolsos y términos de la plataforma</h2>
+      <p>
+        Todas las compras de la aplicación, la facturación, los impuestos y las solicitudes de reembolso se procesan a través de Google Play y se rigen por los
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Términos de Servicio de Google Play</a>
+        y las políticas de reembolso de Google Play.
+      </p>
+      <p>
+        Nada en estos Términos limita ni excluye los derechos legales obligatorios que te correspondan como consumidor según las leyes de tu país o región (incluidas las leyes de protección al consumidor del EEE y el Reino Unido).
+      </p>
+
+      <h2>3. Datos guardados localmente</h2>
+      <p>
+        Expedición Luz de Ceniza es un juego sin conexión para un jugador. Las partidas guardadas y ajustes se almacenan localmente en tu dispositivo. Desinstalar la aplicación, borrar sus datos o cambiar de dispositivo puede eliminar tu progreso local de forma permanente, salvo copia de seguridad del sistema operativo.
+      </p>
+
+      <h2>4. Propiedad intelectual</h2>
+      <p>
+        Todos los derechos sobre el código, las ilustraciones, el audio, los textos y el diseño de Expedición Luz de Ceniza pertenecen a Aibo o a sus respectivos licenciantes y están protegidos por las leyes de propiedad intelectual aplicables.
+      </p>
+
+      <h2>5. Privacidad</h2>
+      <p>
+        El uso de la aplicación también se rige por nuestra
+        <a href="./index.html?lang=es">Política de Privacidad</a>, que detalla que no recopilamos ni compartimos datos personales en servidores externos.
+      </p>
+
+      <h2>6. Exención de garantías y limitación de responsabilidad</h2>
+      <p>
+        En la máxima medida permitida por la ley aplicable, el juego se proporciona "tal cual" y "según disponibilidad", sin garantías de ningún tipo. Salvo cuando la ley impida excluir la responsabilidad, no seremos responsables de daños indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso del juego.
+      </p>
+
+      <h2>7. Cambios en estos Términos</h2>
+      <p>
+        Podemos actualizar el juego o modificar estos Términos de Servicio ocasionalmente. Las versiones actualizadas se publicarán en esta página con una nueva fecha de entrada en vigor. El uso continuado tras la entrada en vigor implica la aceptación de los Términos actualizados.
+      </p>
+
+      <h2>8. Contacto</h2>
+      <p>
+        Si tienes preguntas o solicitudes de soporte relacionadas con estos Términos de Servicio, ponte en contacto con:
+      </p>
+      <p>
+        <strong>Desarrollador:</strong> Aibo<br />
+        <strong>Correo electrónico:</strong> <a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 7. Arabic (ar - RTL) -->
+    <section id="content-ar" lang="ar" dir="rtl" class="hidden">
+      <h1>شروط الخدمة</h1>
+      <p class="meta">
+        <strong>التطبيق:</strong> حملة مصباح الرماد / <span class="ltr">Ashlight Expedition (<code>com.ashlight.expedition</code>)</span><br />
+        <strong>المطور:</strong> <span class="ltr">Aibo</span><br />
+        <strong>تاريخ السريان:</strong> 30 ديسمبر 2026
+      </p>
+
+      <div class="notice-box">
+        بتنزيل لعبة <strong>«حملة مصباح الرماد» (<span class="ltr">Ashlight Expedition</span>)</strong> أو تثبيتها أو لعبها، فإنك توافق على شروط الخدمة هذه. إذا كنت لا توافق، فيرجى عدم تثبيت التطبيق أو استخدامه.
+      </div>
+
+      <h2>1. منح الترخيص والقيود</h2>
+      <p>
+        رهناً بالتزامك بهذه الشروط، يمنحك المطور <span class="ltr">Aibo</span> ("نحن") ترخيصاً محدوداً وغير حصري وغير قابل للتحويل وقابلاً للإلغاء لتنزيل اللعبة ولعبها على الأجهزة المتوافقة للاستخدام الشخصي الترفيهي غير التجاري فقط.
+      </p>
+      <p>توافق على عدم القيام بما يلي:</p>
+      <ul>
+        <li>نسخ اللعبة أو تعديلها أو فك تجميعها أو إجراء هندسة عكسية لها أو استخراج ملفاتها، إلا بالقدر المسموح به صراحة بموجب القانون المعمول به؛</li>
+        <li>إعادة توزيع اللعبة أو إعادة بيعها أو تأجيرها أو إتاحة نسخ غير مصرح بها للآخرين؛</li>
+        <li>تجاوز إجراءات أمان المنصة أو الحماية ضد التلاعب.</li>
+      </ul>
+
+      <h2>2. المشتريات والاسترداد وشروط المنصة</h2>
+      <p>
+        تتم معالجة جميع عمليات شراء التطبيق والفوترة والضرائب وطلبات استرداد الأموال عبر <span class="ltr">Google Play</span> وتخضع لـ
+        <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">شروط خدمة Google Play</a>
+        وسياسات الاسترداد الخاصة بـ <span class="ltr">Google Play</span>.
+      </p>
+      <p>
+        لا يوجد في هذه الشروط ما يحد من أو يستبعد أي حقوق قانونية إلزامية للمستهلك قد تتمتع بها بموجب قوانين بلدك أو منطقتك (بما في ذلك قوانين حماية المستهلك في المنطقة الاقتصادية الأوروبية والمملكة المتحدة).
+      </p>
+
+      <h2>3. بيانات الحفظ المحلية</h2>
+      <p>
+        هذه اللعبة فردية وتعمل دون اتصال بالإنترنت، ويتم حفظ التقدم والإعدادات محلياً على جهازك فقط. قد يؤدي إلغاء تثبيت التطبيق أو مسح بيانات التخزين أو تغيير الجهاز إلى فقدان تقدمك المحلي نهائياً ما لم يتم نسخه احتياطياً عبر نظام التشغيل.
+      </p>
+
+      <h2>4. الملكية الفكرية</h2>
+      <p>
+        جميع الحقوق والملكية والمصالح في اللعبة — بما في ذلك الشيفرة البرمجية والأعمال الفنية والرسومات والصوتيات والنصوص وتصميم اللعبة — مملوكة لـ <span class="ltr">Aibo</span> أو الجهات المرخصة لها، ومحمية بموجب قوانين حقوق النشر والملكية الفكرية المعمول بها.
+      </p>
+
+      <h2>5. الخصوصية</h2>
+      <p>
+        يخضع استخدامك للعبة أيضاً لـ
+        <a href="./index.html?lang=ar">سياسة الخصوصية</a>
+        الخاصة بنا، والتي توضح أننا لا نجمع أو نشارك أي معلومات شخصية على خوادم خارجية.
+      </p>
+
+      <h2>6. إخلاء المسؤولية وتحديد المسؤولية</h2>
+      <p>
+        إلى أقصى حد يسمح به القانون المعمول به، يتم توفير اللعبة "كما هي" و"حسب توفرها" دون أي ضمانات من أي نوع. باستثناء الحالات التي لا يجوز فيها استبعاد المسؤولية قانوناً، لا نتحمل أي مسؤولية عن الأضرار غير المباشرة أو العرضية أو التبعية الناجمة عن استخدام اللعبة أو عدم القدرة على استخدامها.
+      </p>
+
+      <h2>7. التحديثات والتغييرات على هذه الشروط</h2>
+      <p>
+        قد نقوم بتحديث اللعبة أو تعديل شروط الخدمة هذه من وقت لآخر. سيتم نشر الشروط المحدّثة على هذه الصفحة مع تحديث تاريخ السريان. استمرارك في استخدام اللعبة بعد سريان التغييرات يعني موافقتك على الشروط المحدّثة.
+      </p>
+
+      <h2>8. تواصل معنا</h2>
+      <p>
+        إذا كانت لديك أي أسئلة أو طلبات دعم تتعلق بشروط الخدمة هذه، يرجى التواصل عبر:
+      </p>
+      <p>
+        <strong>المطور:</strong> <span class="ltr">Aibo</span><br />
+        <strong>البريد الإلكتروني:</strong> <a class="ltr" href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <footer dir="ltr">
+      &copy; 2026 Aibo. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    var SUPPORTED = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'ar'];
+    var TITLES = {
+      'en': 'Terms of Service - Ashlight Expedition',
+      'zh-Hans': '服务条款 - 灰灯远征',
+      'zh-Hant': '服務條款 - 灰燈遠征',
+      'ja': '利用規約 - 灰灯の遠征',
+      'ko': '서비스 이용약관 - 잿빛 등불 원정대',
+      'es': 'Términos de Servicio - Expedición Luz de Ceniza',
+      'ar': 'شروط الخدمة - حملة مصباح الرماد'
+    };
+
+    function detectLocale(raw) {
+      if (!raw) return 'en';
+      var tag = String(raw).toLowerCase().replace(/_/g, '-');
+      if (/^zh(?:-|$)/.test(tag)) {
+        return (/(?:-hant|-tw|-hk|-mo)(?:-|$)/.test(tag) && tag.indexOf('-hans') === -1)
+          ? 'zh-Hant'
+          : 'zh-Hans';
+      }
+      var base = tag.split('-')[0];
+      for (var i = 0; i < SUPPORTED.length; i++) {
+        if (SUPPORTED[i].toLowerCase() === tag || SUPPORTED[i] === base) {
+          return SUPPORTED[i];
+        }
+      }
+      return 'en';
+    }
+
+    function setLang(lang, updateUrl) {
+      var resolved = SUPPORTED.indexOf(lang) !== -1 ? lang : detectLocale(lang);
+      for (var i = 0; i < SUPPORTED.length; i++) {
+        var id = SUPPORTED[i];
+        var section = document.getElementById('content-' + id);
+        var btn = document.getElementById('btn-' + id);
+        var active = id === resolved;
+        if (section) section.classList.toggle('hidden', !active);
+        if (btn) btn.classList.toggle('active', active);
+      }
+      document.documentElement.lang = resolved;
+      document.title = TITLES[resolved] || TITLES.en;
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', resolved);
+          window.history.replaceState(null, '', url.toString());
+        } catch (e) {}
+      }
+    }
+
+    (function initLanguage() {
+      var requested = null;
+      try {
+        requested = new URLSearchParams(window.location.search).get('lang');
+      } catch (e) {}
+      var initial = requested
+        ? detectLocale(requested)
+        : detectLocale((navigator.languages && navigator.languages[0]) || navigator.language || 'en');
+      setLang(initial, false);
+    })();
+  </script>
+</body>
+</html>
