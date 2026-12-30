@@ -19,13 +19,13 @@
     body {
       margin: 0;
       padding: 24px 16px 56px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "PingFang TC", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "Noto Sans Arabic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -34,22 +34,21 @@
     }
     .topbar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 14px;
       padding-bottom: 18px;
       margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .brand {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--accent);
       letter-spacing: 0.04em;
       font-weight: 600;
     }
     .lang-switch {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .lang-btn {
@@ -57,9 +56,14 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 6px 11px;
+      font-size: 0.84rem;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
     }
     .lang-btn.active {
       background: var(--accent);
@@ -87,11 +91,20 @@
       margin: 0 0 12px;
     }
     ul {
-      padding-left: 20px;
+      padding-inline-start: 22px;
       margin: 0 0 14px;
     }
     a {
       color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
     }
     .notice-box {
       background: rgba(224, 164, 88, 0.08);
@@ -123,15 +136,20 @@
 <body>
   <main class="container">
     <div class="topbar">
-      <div class="brand">Ashlight Expedition &middot; com.ashlight.expedition</div>
+      <div class="brand" dir="ltr">Ashlight Expedition &middot; com.ashlight.expedition</div>
       <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en')">English</button>
-        <button id="btn-zh" class="lang-btn" type="button" onclick="setLang('zh')">简体中文</button>
+        <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en', true)">English</button>
+        <button id="btn-zh-Hans" class="lang-btn" type="button" onclick="setLang('zh-Hans', true)">简体中文</button>
+        <button id="btn-zh-Hant" class="lang-btn" type="button" onclick="setLang('zh-Hant', true)">繁體中文</button>
+        <button id="btn-ja" class="lang-btn" type="button" onclick="setLang('ja', true)">日本語</button>
+        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko', true)">한국어</button>
+        <button id="btn-es" class="lang-btn" type="button" onclick="setLang('es', true)">Español</button>
+        <button id="btn-ar" class="lang-btn" type="button" onclick="setLang('ar', true)">العربية</button>
       </div>
     </div>
 
-    <!-- English Version (Default visible for Google Play reviewers & crawlers) -->
-    <section id="content-en" lang="en">
+    <!-- 1. English (Default visible for Google Play reviewers & crawlers) -->
+    <section id="content-en" lang="en" dir="ltr">
       <h1>Privacy Policy</h1>
       <p class="meta">
         <strong>Application:</strong> Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
@@ -200,8 +218,8 @@
       </p>
     </section>
 
-    <!-- Chinese Version -->
-    <section id="content-zh" lang="zh-Hans" class="hidden">
+    <!-- 2. Simplified Chinese (zh-Hans) -->
+    <section id="content-zh-Hans" lang="zh-Hans" dir="ltr" class="hidden">
       <h1>隐私政策</h1>
       <p class="meta">
         <strong>应用名称：</strong>灰灯远征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
@@ -270,29 +288,421 @@
       </p>
     </section>
 
-    <footer>
+    <!-- 3. Traditional Chinese (zh-Hant) -->
+    <section id="content-zh-Hant" lang="zh-Hant" dir="ltr" class="hidden">
+      <h1>隱私權政策</h1>
+      <p class="meta">
+        <strong>應用程式名稱：</strong>灰燈遠征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
+        <strong>開發者：</strong>Aibo<br />
+        <strong>生效日期：</strong>2026 年 12 月 30 日
+      </p>
+
+      <div class="notice-box">
+        <strong>摘要說明：</strong>《灰燈遠征》（Ashlight Expedition）是一款離線單機遊戲。我們<strong>不會</strong>在任何外部伺服器上收集、儲存、出售或分享您的任何個人資訊，遊戲存檔與偏好設定僅儲存在您的本機裝置中。
+      </div>
+
+      <h2>1. 我們不收集的資訊</h2>
+      <p>
+        開發者 Aibo（以下簡稱「我們」）重視您的隱私權。本遊戲無需註冊或登入帳號，我們不會收集任何可識別您個人身分的資訊（包括但不限於姓名、電子郵件地址、電話號碼、精確位置、聯絡人、相片或裝置廣告識別碼）。
+      </p>
+
+      <h2>2. 裝置本機資料儲存</h2>
+      <p>
+        為確保核心遊戲功能正常運作，本遊戲僅會於您的裝置本機儲存以下非個人遊戲資料：
+      </p>
+      <ul>
+        <li>遊戲存檔與地牢探索進度</li>
+        <li>圖鑑解鎖紀錄與遊戲內統計資料</li>
+        <li>音量大小與語言選擇等偏好設定</li>
+      </ul>
+      <p>
+        上述資料僅保留在您的裝置本機，絕不會傳送給我們或任何第三方。
+      </p>
+
+      <h2>3. 第三方服務與發行平台</h2>
+      <p>
+        本遊戲目前未整合第三方廣告聯播網或行為分析 SDK。
+      </p>
+      <p>
+        當您透過 Google Play 下載、購買或更新本遊戲時，Google LLC 可能會依據
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>
+        處理必要的交易、安裝或當機診斷資料。我們不會取得您的付款卡詳細資訊。
+      </p>
+
+      <h2>4. 資料保留與刪除</h2>
+      <p>
+        由於我們不會在任何外部伺服器上儲存您的資料，您隨時完全掌控本機遊戲資料。如需永久刪除所有本機資料，您可以：
+      </p>
+      <ul>
+        <li>前往 Android 裝置的 <strong>設定 &gt; 應用程式 &gt; Ashlight Expedition &gt; 儲存空間 &gt; 清除儲存空間</strong>；或</li>
+        <li>直接從裝置中解除安裝本遊戲。</li>
+      </ul>
+
+      <h2>5. 兒童隱私權</h2>
+      <p>
+        本遊戲並非針對未滿 13 歲（或當地適用法律規定之最低年齡以下）的兒童設計，我們不會刻意收集兒童的個人資訊。若您認為兒童透過客服郵件等方式向我們提供了個人資訊，請與我們聯繫，我們將立即刪除相關資訊。
+      </p>
+
+      <h2>6. 隱私權政策的變更</h2>
+      <p>
+        若未來版本新增功能或平台服務，我們可能會不定期更新本隱私權政策。任何更新皆會公布於本頁面並更新生效日期。
+      </p>
+
+      <h2>7. 聯絡我們</h2>
+      <p>
+        如果您對本隱私權政策或《灰燈遠征》有任何疑問或建議，請透過以下方式聯絡開發者：
+      </p>
+      <p>
+        <strong>開發者：</strong>Aibo<br />
+        <strong>電子郵件：</strong><a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 4. Japanese (ja) -->
+    <section id="content-ja" lang="ja" dir="ltr" class="hidden">
+      <h1>プライバシーポリシー</h1>
+      <p class="meta">
+        <strong>アプリ名：</strong>灰灯の遠征 / Ashlight Expedition（<code>com.ashlight.expedition</code>）<br />
+        <strong>開発者：</strong>Aibo<br />
+        <strong>発効日：</strong>2026年12月30日
+      </p>
+
+      <div class="notice-box">
+        <strong>概要：</strong>『灰灯の遠征』（Ashlight Expedition）はオフラインのシングルプレイヤーゲームです。外部サーバー上で個人情報を収集、保存、販売、共有することは<strong>一切ありません</strong>。ゲームの進行状況や設定はお客様の端末内にのみ保存されます。
+      </div>
+
+      <h2>1. 収集しない情報</h2>
+      <p>
+        開発者 Aibo（以下「当方」）はお客様のプライバシーを尊重します。本アプリではアカウント登録やログインは不要であり、個人を特定できる情報（氏名、メールアドレス、電話番号、正確な位置情報、連絡先、写真、広告IDなど）を収集することはありません。
+      </p>
+
+      <h2>2. 端末内のローカルデータ保存</h2>
+      <p>
+        ゲームの基本機能を提供するため、本アプリは以下の個人を特定しないゲームデータをお客様の端末内のローカルストレージにのみ保存します。
+      </p>
+      <ul>
+        <li>ゲームのセーブデータおよびダンジョン進行状況</li>
+        <li>解放済みの図鑑データおよびゲーム内記録</li>
+        <li>音量や言語設定などのユーザー設定</li>
+      </ul>
+      <p>
+        これらのデータはお客様の端末内にのみ保持され、当方や第三者へ送信されることはありません。
+      </p>
+
+      <h2>3. 第三者サービスおよびプラットフォーム提供者</h2>
+      <p>
+        本アプリには第三者の広告ネットワークや行動分析SDKは組み込まれていません。
+      </p>
+      <p>
+        Google Play を通じて本アプリをダウンロード、購入、またはアップデートする際、Google LLC が
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>
+        に従って技術・診断・取引データを処理する場合があります。当方がお客様のクレジットカード情報を受け取ることはありません。
+      </p>
+
+      <h2>4. データの保持と削除</h2>
+      <p>
+        外部サーバーにデータを保存していないため、端末内のデータはお客様ご自身でいつでも完全に削除できます。削除方法は以下の通りです。
+      </p>
+      <ul>
+        <li>Android端末の <strong>設定 &gt; アプリ &gt; Ashlight Expedition &gt; ストレージ &gt; ストレージを消去</strong> を実行する、または</li>
+        <li>本アプリを端末からアンインストールする。</li>
+      </ul>
+
+      <h2>5. 子どものプライバシー</h2>
+      <p>
+        本アプリは13歳未満（または各地域の法令で定められた最低年齢未満）のお子様を対象としておらず、意図的に個人情報を収集することはありません。万が一、お問い合わせメール等を通じてお子様の個人情報が送信されたと思われる場合は、ご連絡いただければ速やかに削除いたします。
+      </p>
+
+      <h2>6. プライバシーポリシーの変更</h2>
+      <p>
+        今後の機能追加やプラットフォーム要件の変更に伴い、本プライバシーポリシーを改定する場合があります。変更後の内容は本ページに掲載し、発効日を更新します。
+      </p>
+
+      <h2>7. お問い合わせ</h2>
+      <p>
+        本プライバシーポリシーまたは『灰灯の遠征』に関するご質問は、以下の連絡先までお問い合わせください。
+      </p>
+      <p>
+        <strong>開発者：</strong>Aibo<br />
+        <strong>メールアドレス：</strong><a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 5. Korean (ko) -->
+    <section id="content-ko" lang="ko" dir="ltr" class="hidden">
+      <h1>개인정보처리방침</h1>
+      <p class="meta">
+        <strong>앱 이름:</strong> 잿빛 등불 원정대 / Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
+        <strong>개발자:</strong> Aibo<br />
+        <strong>시행일:</strong> 2026년 12월 30일
+      </p>
+
+      <div class="notice-box">
+        <strong>요약:</strong> 잿빛 등불 원정대(Ashlight Expedition)는 오프라인 싱글 플레이어 게임입니다. 당사는 외부 서버에 어떠한 개인정보도 수집, 저장, 판매 또는 공유하지 <strong>않습니다</strong>. 게임 진행 상황 및 설정은 사용자의 기기 내부에만 저장됩니다.
+      </div>
+
+      <h2>1. 수집하지 않는 정보</h2>
+      <p>
+        개발자 Aibo(이하 "당사")는 사용자의 개인정보를 소중히 여깁니다. 본 게임은 계정 등록이나 로그인을 요구하지 않으며, 개인을 식별할 수 있는 정보(이름, 이메일 주소, 전화번호, 정확한 위치 정보, 연락처, 사진, 기기 광고 식별자 등)를 수집하지 않습니다.
+      </p>
+
+      <h2>2. 기기 내 로컬 데이터 저장</h2>
+      <p>
+        핵심 게임 기능을 제공하기 위해 본 게임은 표준 로컬 저장소를 사용하여 비개인 게임 데이터만을 사용자 기기에 저장합니다:
+      </p>
+      <ul>
+        <li>게임 저장 데이터 및 던전 진행 상황</li>
+        <li>도감 해금 기록 및 게임 내 통계</li>
+        <li>음량 및 언어 선택과 같은 사용자 환경설정</li>
+      </ul>
+      <p>
+        이 데이터는 사용자의 기기에만 보관되며 당사나 제3자에게 전송되지 않습니다.
+      </p>
+
+      <h2>3. 제3자 서비스 및 플랫폼 제공자</h2>
+      <p>
+        본 게임에는 제3자 광고 네트워크나 행동 분석 SDK가 포함되어 있지 않습니다.
+      </p>
+      <p>
+        Google Play를 통해 게임을 다운로드, 구매 또는 업데이트하는 경우, Google LLC는
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>에
+        따라 기술, 진단 또는 결제 거래 데이터를 처리할 수 있습니다. 당사는 Google Play로부터 사용자의 결제 카드 정보를 제공받지 않습니다.
+      </p>
+
+      <h2>4. 데이터 보관 및 삭제</h2>
+      <p>
+        외부 서버에 사용자 데이터를 저장하지 않으므로, 사용자는 언제든지 기기 내 게임 데이터를 완전히 삭제할 수 있습니다:
+      </p>
+      <ul>
+        <li>Android 기기의 <strong>설정 &gt; 애플리케이션 &gt; Ashlight Expedition &gt; 저장공간 &gt; 데이터 삭제</strong>를 실행하거나,</li>
+        <li>기기에서 본 게임을 제거(삭제)합니다.</li>
+      </ul>
+
+      <h2>5. 아동의 개인정보 보호</h2>
+      <p>
+        본 게임은 만 13세 미만(또는 현지 관련 법률에서 정한 최소 연령 미만)의 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다. 아동이 문의 이메일 등을 통해 개인정보를 제공했다고 판단되는 경우 당사에 연락해 주시면 즉시 삭제하겠습니다.
+      </p>
+
+      <h2>6. 개인정보처리방침의 변경</h2>
+      <p>
+        향후 새로운 기능이나 플랫폼 서비스가 추가되는 경우 본 개인정보처리방침을 업데이트할 수 있습니다. 변경 사항은 시행일 업데이트와 함께 본 페이지에 게시됩니다.
+      </p>
+
+      <h2>7. 문의하기</h2>
+      <p>
+        본 개인정보처리방침 또는 잿빛 등불 원정대에 관한 문의 사항이 있으시면 아래로 연락해 주시기 바랍니다:
+      </p>
+      <p>
+        <strong>개발자:</strong> Aibo<br />
+        <strong>이메일:</strong> <a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 6. Spanish (es) -->
+    <section id="content-es" lang="es" dir="ltr" class="hidden">
+      <h1>Política de Privacidad</h1>
+      <p class="meta">
+        <strong>Aplicación:</strong> Expedición Luz de Ceniza / Ashlight Expedition (<code>com.ashlight.expedition</code>)<br />
+        <strong>Desarrollador:</strong> Aibo<br />
+        <strong>Fecha de entrada en vigor:</strong> 30 de diciembre de 2026
+      </p>
+
+      <div class="notice-box">
+        <strong>Resumen:</strong> Expedición Luz de Ceniza (Ashlight Expedition) es un juego para un jugador sin conexión. <strong>No</strong> recopilamos, almacenamos, vendemos ni compartimos información personal en servidores externos. Tu progreso y configuración se guardan exclusivamente de forma local en tu dispositivo.
+      </div>
+
+      <h2>1. Información que no recopilamos</h2>
+      <p>
+        Aibo ("nosotros") respeta tu privacidad. Expedición Luz de Ceniza no requiere registro ni inicio de sesión, y no recopilamos información de identificación personal (como tu nombre, correo electrónico, número de teléfono, ubicación precisa, contactos, fotos o identificadores de publicidad del dispositivo).
+      </p>
+
+      <h2>2. Almacenamiento local en tu dispositivo</h2>
+      <p>
+        Para ofrecer las funciones principales del juego, Expedición Luz de Ceniza guarda datos de juego no personales localmente en tu dispositivo mediante el almacenamiento local estándar:
+      </p>
+      <ul>
+        <li>Partidas guardadas y progreso en las mazmorras</li>
+        <li>Entradas desbloqueadas del códice/guía de campo y registros del juego</li>
+        <li>Preferencias del usuario, como el volumen de audio y el idioma seleccionado</li>
+      </ul>
+      <p>
+        Estos datos permanecen exclusivamente en tu dispositivo y nunca se transmiten a nosotros ni a terceros.
+      </p>
+
+      <h2>3. Servicios de terceros y proveedores de plataforma</h2>
+      <p>
+        Expedición Luz de Ceniza no integra redes publicitarias de terceros ni SDK de análisis de comportamiento.
+      </p>
+      <p>
+        Ten en cuenta que, al descargar, comprar o actualizar el juego a través de Google Play, Google LLC puede recopilar y procesar datos técnicos, de diagnóstico o de transacciones de acuerdo con la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.
+        Nosotros no recibimos los datos de tu tarjeta de pago desde Google Play.
+      </p>
+
+      <h2>4. Retención y eliminación de datos</h2>
+      <p>
+        Dado que no recopilamos ni almacenamos tus datos en servidores externos, tienes control total sobre tus datos locales en todo momento. Puedes eliminar permanentemente todos los datos locales de las siguientes maneras:
+      </p>
+      <ul>
+        <li>Borrando el almacenamiento de la aplicación en tu dispositivo Android desde <strong>Ajustes &gt; Aplicaciones &gt; Ashlight Expedition &gt; Almacenamiento &gt; Borrar datos</strong>, o</li>
+        <li>Desinstalando Ashlight Expedition de tu dispositivo.</li>
+      </ul>
+
+      <h2>5. Privacidad de los menores</h2>
+      <p>
+        Expedición Luz de Ceniza no está dirigido a menores de 13 años (o la edad mínima establecida por la legislación local aplicable). No recopilamos conscientemente información personal de menores. Si crees que un menor nos ha proporcionado información personal (por ejemplo, mediante correo de soporte), contáctanos y la eliminaremos de inmediato.
+      </p>
+
+      <h2>6. Cambios en esta Política de Privacidad</h2>
+      <p>
+        Podemos actualizar esta Política de Privacidad ocasionalmente (por ejemplo, si se añaden nuevas funciones o servicios de plataforma en versiones futuras). Cualquier cambio se publicará en esta página con una fecha de entrada en vigor actualizada.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <p>
+        Si tienes preguntas o inquietudes sobre esta Política de Privacidad o sobre Expedición Luz de Ceniza, puedes contactar con el desarrollador en:
+      </p>
+      <p>
+        <strong>Desarrollador:</strong> Aibo<br />
+        <strong>Correo electrónico:</strong> <a href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- 7. Arabic (ar - RTL) -->
+    <section id="content-ar" lang="ar" dir="rtl" class="hidden">
+      <h1>سياسة الخصوصية</h1>
+      <p class="meta">
+        <strong>التطبيق:</strong> حملة مصباح الرماد / <span class="ltr">Ashlight Expedition (<code>com.ashlight.expedition</code>)</span><br />
+        <strong>المطور:</strong> <span class="ltr">Aibo</span><br />
+        <strong>تاريخ السريان:</strong> 30 ديسمبر 2026
+      </p>
+
+      <div class="notice-box">
+        <strong>ملخص:</strong> لعبة «حملة مصباح الرماد» (<span class="ltr">Ashlight Expedition</span>) هي لعبة فردية تعمل دون اتصال بالإنترنت. نحن <strong>لا</strong> نجمع أو نخزّن أو نبيع أو نشارك أي معلومات شخصية على خوادم خارجية. يتم حفظ تقدمك في اللعبة وإعداداتك محلياً على جهازك فقط.
+      </div>
+
+      <h2>1. المعلومات التي لا نجمعها</h2>
+      <p>
+        يحترم المطور <span class="ltr">Aibo</span> ("نحن") خصوصيتك. لا تتطلب اللعبة إنشاء حساب أو تسجيل الدخول، ولا نجمع أي معلومات تحدد هويتك الشخصية (مثل الاسم، أو البريد الإلكتروني، أو رقم الهاتف، أو الموقع الجغرافي الدقيق، أو جهات الاتصال، أو الصور، أو معرّفات الإعلانات الخاصة بالجهاز).
+      </p>
+
+      <h2>2. التخزين المحلي للبيانات على جهازك</h2>
+      <p>
+        لتوفير وظائف اللعب الأساسية، تحفظ اللعبة بيانات غير شخصية محلياً على جهازك باستخدام مساحة التخزين المحلية القياسية:
+      </p>
+      <ul>
+        <li>ملفات حفظ اللعبة وتقدم الاستكشاف في الدهاليز</li>
+        <li>سجلات الدليل الميداني المفتوحة وإحصائيات اللعب</li>
+        <li>تفضيلات المستخدم مثل مستوى الصوت واختيار اللغة</li>
+      </ul>
+      <p>
+        تبقى هذه البيانات على جهازك فقط ولا يتم إرسالها إلينا أو إلى أي طرف ثالث على الإطلاق.
+      </p>
+
+      <h2>3. خدمات الطرف الثالث ومزودو المنصات</h2>
+      <p>
+        لا تتضمن اللعبة شبكات إعلانية تابعة لأطراف ثالثة أو أدوات تحليل سلوك المستخدمين.
+      </p>
+      <p>
+        يرجى ملاحظة أنه عند تنزيل اللعبة أو شرائها أو تحديثها عبر <span class="ltr">Google Play</span>، قد تقوم شركة <span class="ltr">Google LLC</span> بجمع ومعالجة بيانات تقنية أو تشخيصية أو بيانات معاملات وفقاً لـ
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a>.
+        نحن لا نتلقى تفاصيل بطاقة الدفع الخاصة بك من <span class="ltr">Google Play</span>.
+      </p>
+
+      <h2>4. الاحتفاظ بالبيانات وحذفها</h2>
+      <p>
+        نظراً لأننا لا نجمع أو نخزّن بياناتك على أي خوادم خارجية، فإنك تتحكم بشكل كامل في بيانات لعبتك المحلية في جميع الأوقات. يمكنك حذف جميع البيانات المحفوظة محلياً نهائياً عبر:
+      </p>
+      <ul>
+        <li>مسح بيانات التخزين من إعدادات جهاز أندرويد: <strong>الإعدادات &gt; التطبيقات &gt; <span class="ltr">Ashlight Expedition</span> &gt; التخزين &gt; محو البيانات</strong>، أو</li>
+        <li>إلغاء تثبيت اللعبة من جهازك.</li>
+      </ul>
+
+      <h2>5. خصوصية الأطفال</h2>
+      <p>
+        لا تستهدف هذه اللعبة الأطفال دون سن 13 عاماً (أو الحد الأدنى للسن المقرر بموجب القانون المحلي المعمول به). نحن لا نجمع عن قصد أي معلومات شخصية من الأطفال. إذا كنت تعتقد أن طفلاً قد زوّدنا بمعلومات شخصية (مثلاً عبر البريد الإلكتروني للدعم)، يرجى التواصل معنا وسنقوم بحذفها فوراً.
+      </p>
+
+      <h2>6. التغييرات على سياسة الخصوصية</h2>
+      <p>
+        قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر (مثلاً عند إضافة ميزات جديدة أو خدمات منصات في الإصدارات المستقبلية). سيتم نشر أي تحديثات على هذه الصفحة مع تحديث تاريخ السريان.
+      </p>
+
+      <h2>7. تواصل معنا</h2>
+      <p>
+        إذا كانت لديك أي أسئلة أو استفسارات حول سياسة الخصوصية هذه أو لعبة «حملة مصباح الرماد»، يرجى التواصل مع المطور عبر:
+      </p>
+      <p>
+        <strong>المطور:</strong> <span class="ltr">Aibo</span><br />
+        <strong>البريد الإلكتروني:</strong> <a class="ltr" href="mailto:abio20102@gmail.com">abio20102@gmail.com</a>
+      </p>
+    </section>
+
+    <footer dir="ltr">
       &copy; 2026 Aibo. All rights reserved.
     </footer>
   </main>
 
   <script>
-    function setLang(lang) {
-      var en = document.getElementById('content-en');
-      var zh = document.getElementById('content-zh');
-      var btnEn = document.getElementById('btn-en');
-      var btnZh = document.getElementById('btn-zh');
-      if (lang === 'zh') {
-        en.classList.add('hidden');
-        zh.classList.remove('hidden');
-        btnEn.classList.remove('active');
-        btnZh.classList.add('active');
-      } else {
-        zh.classList.add('hidden');
-        en.classList.remove('hidden');
-        btnZh.classList.remove('active');
-        btnEn.classList.add('active');
+    var SUPPORTED = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'es', 'ar'];
+    var TITLES = {
+      'en': 'Privacy Policy - Ashlight Expedition',
+      'zh-Hans': '隐私政策 - 灰灯远征',
+      'zh-Hant': '隱私權政策 - 灰燈遠征',
+      'ja': 'プライバシーポリシー - 灰灯の遠征',
+      'ko': '개인정보처리방침 - 잿빛 등불 원정대',
+      'es': 'Política de Privacidad - Expedición Luz de Ceniza',
+      'ar': 'سياسة الخصوصية - حملة مصباح الرماد'
+    };
+
+    function detectLocale(raw) {
+      if (!raw) return 'en';
+      var tag = String(raw).toLowerCase().replace(/_/g, '-');
+      if (/^zh(?:-|$)/.test(tag)) {
+        return (/(?:-hant|-tw|-hk|-mo)(?:-|$)/.test(tag) && tag.indexOf('-hans') === -1)
+          ? 'zh-Hant'
+          : 'zh-Hans';
+      }
+      var base = tag.split('-')[0];
+      for (var i = 0; i < SUPPORTED.length; i++) {
+        if (SUPPORTED[i].toLowerCase() === tag || SUPPORTED[i] === base) {
+          return SUPPORTED[i];
+        }
+      }
+      return 'en';
+    }
+
+    function setLang(lang, updateUrl) {
+      var resolved = SUPPORTED.indexOf(lang) !== -1 ? lang : detectLocale(lang);
+      for (var i = 0; i < SUPPORTED.length; i++) {
+        var id = SUPPORTED[i];
+        var section = document.getElementById('content-' + id);
+        var btn = document.getElementById('btn-' + id);
+        var active = id === resolved;
+        if (section) section.classList.toggle('hidden', !active);
+        if (btn) btn.classList.toggle('active', active);
+      }
+      document.documentElement.lang = resolved;
+      document.title = TITLES[resolved] || TITLES.en;
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', resolved);
+          window.history.replaceState(null, '', url.toString());
+        } catch (e) {}
       }
     }
+
+    (function initLanguage() {
+      var requested = null;
+      try {
+        requested = new URLSearchParams(window.location.search).get('lang');
+      } catch (e) {}
+      var initial = requested
+        ? detectLocale(requested)
+        : detectLocale((navigator.languages && navigator.languages[0]) || navigator.language || 'en');
+      setLang(initial, false);
+    })();
   </script>
 </body>
 </html>
